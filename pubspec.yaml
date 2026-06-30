@@ -19,14 +19,24 @@ dependencies:
   cupertino_icons: ^1.0.8
   google_fonts: ^8.1.0
   get: ^4.7.3
+
+  # PDF Invoice
   pdf: ^3.12.0
-  firebase_core: ^4.9.0
+  printing: ^5.12.0
+
+  # Firebase
   cloud_firestore: ^6.4.1
   firebase_auth: ^6.5.1
+  firebase_core: ^4.10.0
+
+  # QR & Sharing
   qr_flutter: ^4.1.0
   url_launcher: ^6.3.2
+
+  # Utilities
   intl: ^0.20.2
   uuid: ^4.5.3
+
 
 dev_dependencies:
   flutter_test:

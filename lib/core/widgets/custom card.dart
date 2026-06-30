@@ -1,94 +1,80 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+import '../../config/theme/app_colour.dart';
 
 class StatCard extends StatelessWidget {
-  final String label;
+  final String title;
   final String value;
-  final Color accent;
-  final String? sub;
-  final VoidCallback? onTap;
+  final Color topColor;
 
   const StatCard({
     super.key,
-    required this.label,
+    required this.title,
     required this.value,
-    required this.accent,
-    this.sub,
-    this.onTap,
+    required this.topColor,
   });
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: const Color(0xFFD4CDC4)),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(0.04),
-              blurRadius: 12,
-              offset: const Offset(0, 2),
-            ),
-          ],
-        ),
-        child: Stack(
-          children: [
-            Positioned(
-              top: 0,
-              left: 0,
-              right: 0,
-              child: Container(
-                height: 3,
-                decoration: BoxDecoration(
-                  color: accent,
-                  borderRadius: const BorderRadius.vertical(
-                    top: Radius.circular(12),
-                  ),
-                ),
+    return Container(
+      decoration: BoxDecoration(
+        color: AppColors.white,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: AppColors.border, width: 1),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(.03),
+            blurRadius: 10,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          /// Top Colored Line
+          Container(
+            height: 5,
+            decoration: BoxDecoration(
+              color: topColor,
+              borderRadius: const BorderRadius.only(
+                topLeft: Radius.circular(14),
+                topRight: Radius.circular(14),
               ),
             ),
+          ),
 
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 18, 16, 14),
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                    label,
-                    style: const TextStyle(
+                    title.toUpperCase(),
+                    style: GoogleFonts.poppins(
                       fontSize: 10,
-                      letterSpacing: 1.5,
-                      color: Color(0xFF8B7D6B),
-                      fontWeight: FontWeight.w500,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.gold,
+                      letterSpacing: 1.3,
                     ),
                   ),
-                  const SizedBox(height: 6),
+
+                  const Spacer(),
+
                   Text(
                     value,
-                    style: const TextStyle(
-                      fontFamily: 'Cormorant',
-                      fontSize: 38,
-                      fontWeight: FontWeight.w300,
-                      color: Color(0xFF1A1410),
-                      height: 1,
+                    style: GoogleFonts.playfairDisplay(
+                      fontSize: 34,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.black,
                     ),
                   ),
-                  if (sub != null)
-                    Text(
-                      sub!,
-                      style: const TextStyle(
-                        fontSize: 11,
-                        color: Color(0xFF8B7D6B),
-                      ),
-                    ),
                 ],
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

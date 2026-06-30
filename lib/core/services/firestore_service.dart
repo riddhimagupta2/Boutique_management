@@ -1,37 +1,25 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:get/get.dart';
 
-class FirestoreService extends GetxService {
-  final FirebaseFirestore _db = FirebaseFirestore.instance;
+class FirestoreService {
+  FirestoreService._();
 
-  CollectionReference<Map<String, dynamic>> get customersCollection =>
-      _db.collection('customers');
+  static final instance = FirestoreService._();
 
-  CollectionReference<Map<String, dynamic>> get ordersCollection =>
-      _db.collection('orders');
+  final FirebaseFirestore firestore =
+      FirebaseFirestore.instance;
 
-  CollectionReference<Map<String, dynamic>> get paymentsCollection =>
-      _db.collection('payments');
+  CollectionReference get users =>
+      firestore.collection("users");
 
-  CollectionReference<Map<String, dynamic>> orderItems(String orderId) =>
-      _db.collection('orders').doc(orderId).collection('orderItems');
+  CollectionReference get customers =>
+      firestore.collection("customers");
 
-  Future<DocumentSnapshot?> getOrderByToken(String token) async {
-    final snap = await ordersCollection
-        .where('publicToken', isEqualTo: token)
-        .limit(1)
-        .get();
-    return snap.docs.isNotEmpty ? snap.docs.first : null;
-  }
+  CollectionReference get orders =>
+      firestore.collection("orders");
 
-  Future<List<Map<String, dynamic>>> searchCustomers(String query) async {
-    final snap = await customersCollection
-        .where(
-          'nameLower',
-          isGreaterThanOrEqualTo: query.toLowerCase(),
-          isLessThan: '${query.toLowerCase()}z',
-        )
-        .get();
-    return snap.docs.map((d) => {...d.data(), 'id': d.id}).toList();
-  }
+  CollectionReference get payments =>
+      firestore.collection("payments");
+
+  CollectionReference get workTypes =>
+      firestore.collection("work_types");
 }
