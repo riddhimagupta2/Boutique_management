@@ -1,45 +1,88 @@
-import 'oder_status.dart';
-
-enum WorkType { stitching, embroidery, alteration, fallPico, customDesign }
-
-extension WorkTypeX on WorkType {
-  String get label => const {
-    WorkType.stitching: 'Stitching',
-    WorkType.embroidery: 'Embroidery',
-    WorkType.alteration: 'Alteration',
-    WorkType.fallPico: 'Fall / Pico',
-    WorkType.customDesign: 'Custom Design',
-  }[this]!;
-}
-
 class OrderItemModel {
   final String id;
-  final String itemName;
-  final WorkType workType;
-  final OrderStatus status;
+  final String itemName;    // e.g. Suit, Blouse, Saree
+  final String workType;    // e.g. Stitching, Embroidery, Fall/Pico
+  final String status;      // per-item status
   final String notes;
+  final double price;
 
-  const OrderItemModel({
-    this.id = '',
+  OrderItemModel({
+    required this.id,
     required this.itemName,
     required this.workType,
-    this.status = OrderStatus.received,
+    this.status = 'received',
     this.notes = '',
+    this.price = 0,
   });
 
-  factory OrderItemModel.fromMap(String id, Map<String, dynamic> m) =>
-      OrderItemModel(
-        id: id,
-        itemName: m['itemName'] ?? '',
-        workType: WorkType.values.byName(m['workType'] ?? 'stitching'),
-        status: OrderStatus.values.byName(m['status'] ?? 'received'),
-        notes: m['notes'] ?? '',
-      );
+  factory OrderItemModel.fromMap(Map<String, dynamic> d) {
+    return OrderItemModel(
+      id: d['id'] ?? '',
+      itemName: d['itemName'] ?? '',
+      workType: d['workType'] ?? '',
+      status: d['status'] ?? 'received',
+      notes: d['notes'] ?? '',
+      price: (d['price'] as num?)?.toDouble() ?? 0,
+    );
+  }
 
   Map<String, dynamic> toMap() => {
+    'id': id,
     'itemName': itemName,
-    'workType': workType.name,
-    'status': status.name,
+    'workType': workType,
+    'status': status,
     'notes': notes,
+    'price': price,
   };
+
+  OrderItemModel copyWith({
+    String? itemName,
+    String? workType,
+    String? status,
+    String? notes,
+    double? price,
+  }) {
+    return OrderItemModel(
+      id: id,
+      itemName: itemName ?? this.itemName,
+      workType: workType ?? this.workType,
+      status: status ?? this.status,
+      notes: notes ?? this.notes,
+      price: price ?? this.price,
+    );
+  }
 }
+
+// All supported work types
+const List<String> kWorkTypes = [
+  'Stitching',
+  'Embroidery',
+  'Alteration',
+  'Fall/Pico',
+  'Custom Designing',
+  'Lining',
+  'Buttons/Hooks',
+];
+
+// Order workflow stages
+const List<String> kOrderStatuses = [
+  'received',
+  'measurementTaken',
+  'cutting',
+  'stitching',
+  'embroidery',
+  'trial',
+  'readyForDelivery',
+  'delivered',
+];
+
+const Map<String, String> kStatusLabels = {
+  'received': 'Received',
+  'measurementTaken': 'Measurement',
+  'cutting': 'Cutting',
+  'stitching': 'Stitching',
+  'embroidery': 'Embroidery',
+  'trial': 'Trial',
+  'readyForDelivery': 'Ready',
+  'delivered': 'Delivered',
+};

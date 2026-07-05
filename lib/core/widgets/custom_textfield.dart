@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class CustomTextField extends StatelessWidget {
   final TextEditingController controller;
@@ -26,36 +27,33 @@ class CustomTextField extends StatelessWidget {
       controller: controller,
       obscureText: obscureText,
       keyboardType: keyboardType,
-      validator: validator,
-      style: const TextStyle(color: Colors.white),
+      validator: validator ?? (v) => (v == null || v.trim().isEmpty) ? 'Required' : null,
+      style: GoogleFonts.poppins(color: Colors.white, fontSize: 14),
       decoration: InputDecoration(
         hintText: hint,
-        hintStyle: const TextStyle(color: Colors.white24),
-
-        prefixIcon: Icon(icon, color: const Color(0xffD2A640)),
-
+        hintStyle: GoogleFonts.poppins(color: Colors.white38, fontSize: 14),
+        prefixIcon: Icon(icon, color: Colors.white38, size: 20),
         suffixIcon: suffixIcon,
-
         filled: true,
-        fillColor: const Color(0xff241D19),
-
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: 18,
-          vertical: 18,
-        ),
-
+        fillColor: const Color(0xff2A2320),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: Colors.white10),
+          borderSide: const BorderSide(color: Color(0xff3A3530)),
         ),
-
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(
-            color: Color(0xffD2A640),
-            width: 1.2,
-          ),
+          borderSide: const BorderSide(color: Color(0xffE0AF3D), width: 1.5),
         ),
+        errorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: const BorderSide(color: Colors.redAccent),
+        ),
+        focusedErrorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: const BorderSide(color: Colors.redAccent, width: 1.5),
+        ),
+        errorStyle: GoogleFonts.poppins(color: Colors.redAccent, fontSize: 11),
       ),
     );
   }

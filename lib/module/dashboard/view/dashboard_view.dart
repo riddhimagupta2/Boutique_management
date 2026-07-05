@@ -1,14 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import '../../../config/theme/app_colour.dart';
-import '../../../core/widgets/bottom_nav.dart';
+import '../../../config/theme/app_size.dart';
+import '../../../config/theme/app_textstyle.dart';
+import '../../../core/utils/app_helpers.dart';
+
 import '../../../core/widgets/custom card.dart';
 import '../../../core/widgets/dashboard_header.dart';
 import '../../../core/widgets/recent_card.dart';
-import '../controller/dashboard_cont.dart';
+import '../../../core/widgets/revenue_banner.dart';
 
+import '../controller/dashboard_cont.dart';
 
 class DashboardView extends GetView<DashboardController> {
   const DashboardView({super.key});
@@ -17,117 +20,143 @@ class DashboardView extends GetView<DashboardController> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.background,
-
-      floatingActionButton: FloatingActionButton(
-        backgroundColor: Colors.black,
-
-        onPressed: () {
-          Get.toNamed('/addOrder');
-        },
-
-        child: const Icon(Icons.add, color: Colors.white),
-      ),
-
-      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-
-      bottomNavigationBar: const BottomNav(),
-
       body: SafeArea(
         child: Obx(() {
           if (controller.loading.value) {
-            return const Center(child: CircularProgressIndicator());
+            return const Center(
+              child: CircularProgressIndicator(),
+            );
           }
 
-          return SingleChildScrollView(
-            padding: const EdgeInsets.all(20),
+          final width = MediaQuery.of(context).size.width;
 
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+          int crossAxisCount = 2;
 
-              children: [
-                const DashboardHeader(),
+          if (width >= 1200) {
+            crossAxisCount = 4;
+          } else if (width >= 700) {
+            crossAxisCount = 3;
+          }
 
-                const SizedBox(height: 25),
+          return RefreshIndicator(
+            onRefresh: controller.loadDashboard,
+            child: SingleChildScrollView(
+              physics: const AlwaysScrollableScrollPhysics(),
+              padding: EdgeInsets.symmetric(
+                horizontal: AppSizes.screenPadding(context),
+                vertical: 20,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  /// Header
+                  const DashboardHeader(),
 
-                Text(
-                  "Good morning, Fatima",
-                  style: GoogleFonts.playfairDisplay(
-                    fontSize: 30,
+                  AppHelpers.h24,
 
-                    fontWeight: FontWeight.bold,
+                  /// Greeting
+                  Text(
+                    "${AppHelpers.greeting()} 👋",
+                    style: AppTextStyles.display(context),
                   ),
-                ),
 
-                const SizedBox(height: 8),
+                  AppHelpers.h8,
 
-                Text(
-                  "Here is what is happening with your atelier today.",
-
-                  style: GoogleFonts.poppins(fontSize: 14, color: Colors.grey),
-                ),
-
-                const SizedBox(height: 30),
-
-                GridView.count(
-                  shrinkWrap: true,
-
-                  physics: const NeverScrollableScrollPhysics(),
-
-                  crossAxisCount: 2,
-
-                  crossAxisSpacing: 16,
-
-                  mainAxisSpacing: 16,
-
-                  childAspectRatio: 1.15,
-
-                  children: [
-                    StatCard(
-                      title: "Today's Deliveries",
-
-                      value: controller.todayDeliveries.value.toString(),
-
-                      topColor: AppColors.warning,
+                  Text(
+                    AppHelpers.greetingMessage(),
+                    style: AppTextStyles.body(context).copyWith(
+                      color: AppColors.textSecondary,
                     ),
+                  ),
 
-                    StatCard(
-                      title: "Overdue",
+                  AppHelpers.h4,
 
-                      value: controller.pendingOrders.value.toString(),
+                  Text(
+                    AppHelpers.today(),
+                    style: AppTextStyles.small(context),
+                  ),
 
-                      topColor: AppColors.overdue,
-                    ),
+                  AppHelpers.h32,
 
-                    StatCard(
-                      title: "This Week",
+                  /// Statistics Cards
+                  GridView.count(
+                    crossAxisCount: crossAxisCount,
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    crossAxisSpacing: 16,
+                    mainAxisSpacing: 16,
+                    childAspectRatio: width < 600 ? 1.1 : 1.25,
+                    children: [
+                      StatCard(
+                        title: "Today's Deliveries",
+                        value: controller.todayDeliveries.value.toString(),
+                        icon: Icons.local_shipping_outlined,
+                        color: AppColors.warning,
+                      ),
 
-                      value: controller.thisWeekOrders.value.toString(),
+                      StatCard(
+                        title: "Overdue",
+                        value: controller.overdueOrders.value.toString(),
+                        icon: Icons.warning_amber_rounded,
+                        color: AppColors.error,
+                      ),
 
-                      topColor: AppColors.success,
-                    ),
+                      StatCard(
+                        title: "This Week",
+                        value: controller.thisWeekOrders.value.toString(),
+                        icon: Icons.calendar_month_outlined,
+                        color: AppColors.success,
+                      ),
 
-                    StatCard(
-                      title: "In Progress",
+                      StatCard(
+                        title: "In Progress",
+                        value: controller.inProgress.value.toString(),
+                        icon: Icons.timelapse,
+                        color: AppColors.info,
+                      ),
+                    ],
+                  ),
 
-                      value: controller.inProgress.value.toString(),
+                  AppHelpers.h32,
 
-                      topColor: AppColors.progress,
-                    ),
-                  ],
-                ),
+                  /// Revenue Banner
+                  RevenueBanner(
+                    revenue: controller.revenue.value,
+                    customers: controller.customers.value,
+                    growth: 18.4,
+                    orders: controller.thisWeekOrders.value,
+                  ),
 
-                const SizedBox(height: 30),
+                  AppHelpers.h32,
 
-                RecentOrdersTable(
-                  orders: controller.recentOrders,
+                  /// Recent Orders Header
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          "Recent Orders",
+                          style: AppTextStyles.heading(context),
+                        ),
+                      ),
+                      TextButton(
+                        onPressed: () {
+                          Get.toNamed('/orders');
+                        },
+                        child: const Text("View All"),
+                      ),
+                    ],
+                  ),
 
-                  onViewAll: () {
-                    Get.toNamed('/orders');
-                  },
-                ),
+                  AppHelpers.h16,
 
-                const SizedBox(height: 100),
-              ],
+                  /// Recent Orders List
+                  RecentOrders(
+                    orders: controller.recentOrders,
+                  ),
+
+                  AppHelpers.h40,
+                ],
+              ),
             ),
           );
         }),

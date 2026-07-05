@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../../config/theme/app_colour.dart';
+import 'package:google_fonts/google_fonts.dart';
 import '../controller/splash_controller.dart';
 
 class SplashView extends GetView<SplashController> {
@@ -9,64 +9,51 @@ class SplashView extends GetView<SplashController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.darkSurface,
+      backgroundColor: const Color(0xff1A1410),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-
-            // Logo box
+            // Logo placeholder — replace with Image.asset if you have logo
             Container(
-              height: 110,
-              width: 110,
+              width: 90,
+              height: 90,
               decoration: BoxDecoration(
-                color: AppColors.gold,
-                borderRadius: BorderRadius.circular(28),
-                boxShadow: [
-                  BoxShadow(
-                    color: AppColors.gold.withOpacity(0.4),
-                    blurRadius: 32,
-                    spreadRadius: 4,
-                  ),
-                ],
+                shape: BoxShape.circle,
+                border: Border.all(color: const Color(0xffC8A24C), width: 1.5),
               ),
               child: const Icon(
-                Icons.content_cut_rounded,
-                color: Colors.black,
-                size: 58,
+                Icons.diamond_outlined,
+                color: Color(0xffC8A24C),
+                size: 40,
               ),
             ),
-
-            const SizedBox(height: 28),
-
-            const Text(
-              'Boutique',
-              style: TextStyle(
-                color: Colors.white,
-                fontSize: 32,
-                fontWeight: FontWeight.bold,
-                letterSpacing: 1,
+            const SizedBox(height: 24),
+            Text(
+              'BOUTIQUE',
+              style: GoogleFonts.montserrat(
+                color: const Color(0xffC8A24C),
+                letterSpacing: 8,
+                fontSize: 18,
+                fontWeight: FontWeight.w500,
               ),
             ),
-
-            const SizedBox(height: 6),
-
-            const Text(
-              'Stitching & Order Management',
-              style: TextStyle(
-                color: Colors.white54,
-                fontSize: 14,
+            const SizedBox(height: 8),
+            Text(
+              'House',
+              style: GoogleFonts.cormorantGaramond(
+                color: Colors.white38,
+                fontSize: 16,
+                letterSpacing: 4,
               ),
             ),
-
             const SizedBox(height: 60),
-
             const SizedBox(
-              width: 26,
-              height: 26,
+              width: 24,
+              height: 24,
               child: CircularProgressIndicator(
-                color: AppColors.gold,
-                strokeWidth: 2.5,
+                strokeWidth: 1.5,
+                color: Color(0xffC8A24C),
               ),
             ),
           ],

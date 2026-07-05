@@ -4,41 +4,44 @@ class PaymentModel {
   final String id;
   final String orderId;
   final String customerId;
-  final double amountPaid;
-  final String paymentMode;
-  final DateTime paidAt;
+  final String customerName;
+  final double amount;
+  final String method;   // cash / upi / card
   final String note;
+  final DateTime date;
 
-  const PaymentModel({
+  PaymentModel({
     required this.id,
     required this.orderId,
     required this.customerId,
-    required this.amountPaid,
-    required this.paymentMode,
-    required this.paidAt,
+    required this.customerName,
+    required this.amount,
+    this.method = 'cash',
     this.note = '',
+    required this.date,
   });
 
-  factory PaymentModel.fromMap(String id, Map<String, dynamic> data) {
+  factory PaymentModel.fromDoc(DocumentSnapshot doc) {
+    final d = doc.data() as Map<String, dynamic>;
     return PaymentModel(
-      id: id,
-      orderId: data['orderId'] ?? '',
-      customerId: data['customerId'] ?? '',
-      amountPaid: (data['amountPaid'] ?? 0).toDouble(),
-      paymentMode: data['paymentMode'] ?? 'Cash',
-      paidAt: (data['paidAt'] as Timestamp).toDate(),
-      note: data['note'] ?? '',
+      id: doc.id,
+      orderId: d['orderId'] ?? '',
+      customerId: d['customerId'] ?? '',
+      customerName: d['customerName'] ?? '',
+      amount: (d['amount'] as num?)?.toDouble() ?? 0,
+      method: d['method'] ?? 'cash',
+      note: d['note'] ?? '',
+      date: (d['date'] as Timestamp?)?.toDate() ?? DateTime.now(),
     );
   }
 
-  Map<String, dynamic> toMap() {
-    return {
-      'orderId': orderId,
-      'customerId': customerId,
-      'amountPaid': amountPaid,
-      'paymentMode': paymentMode,
-      'paidAt': Timestamp.fromDate(paidAt),
-      'note': note,
-    };
-  }
+  Map<String, dynamic> toMap() => {
+    'orderId': orderId,
+    'customerId': customerId,
+    'customerName': customerName,
+    'amount': amount,
+    'method': method,
+    'note': note,
+    'date': date,
+  };
 }

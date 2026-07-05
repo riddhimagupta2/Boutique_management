@@ -1,44 +1,64 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
-import 'Measurement_model.dart';
-
 class CustomerModel {
   final String id;
   final String name;
   final String mobile;
   final String address;
   final String notes;
-  final MeasurementsModel measurements;
   final DateTime createdAt;
 
-  const CustomerModel({
+  // Measurements
+  final Map<String, dynamic> measurements;
+
+  CustomerModel({
     required this.id,
     required this.name,
     required this.mobile,
     this.address = '',
     this.notes = '',
-    required this.measurements,
     required this.createdAt,
+    this.measurements = const {},
   });
 
-  factory CustomerModel.fromMap(String id, Map<String, dynamic> m) =>
-      CustomerModel(
-        id: id,
-        name: m['name'] ?? '',
-        mobile: m['mobile'] ?? '',
-        address: m['address'] ?? '',
-        notes: m['notes'] ?? '',
-        measurements: MeasurementsModel.fromMap(m['measurements'] ?? {}),
-        createdAt: (m['createdAt'] as Timestamp).toDate(),
-      );
+  factory CustomerModel.fromDoc(DocumentSnapshot doc) {
+    final d = doc.data() as Map<String, dynamic>;
+    return CustomerModel(
+      id: doc.id,
+      name: d['name'] ?? '',
+      mobile: d['mobile'] ?? '',
+      address: d['address'] ?? '',
+      notes: d['notes'] ?? '',
+      createdAt: (d['createdAt'] as Timestamp?)?.toDate() ?? DateTime.now(),
+      measurements: d['measurements'] ?? {},
+    );
+  }
 
   Map<String, dynamic> toMap() => {
     'name': name,
-    'nameLower': name.toLowerCase(),
     'mobile': mobile,
     'address': address,
     'notes': notes,
-    'measurements': measurements.toMap(),
-    'createdAt': Timestamp.fromDate(createdAt),
+    'createdAt': createdAt,
+    'measurements': measurements,
   };
+
+  CustomerModel copyWith({
+    String? id,
+    String? name,
+    String? mobile,
+    String? address,
+    String? notes,
+    Map<String, dynamic>? measurements,
+  }) {
+    return CustomerModel(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      mobile: mobile ?? this.mobile,
+      address: address ?? this.address,
+      notes: notes ?? this.notes,
+      createdAt: createdAt,
+      measurements: measurements ?? this.measurements,
+    );
+  }
 }

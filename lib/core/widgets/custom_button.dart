@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import '../../config/theme/app_colour.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class CustomButton extends StatelessWidget {
   final String title;
-  final VoidCallback onPressed;
   final bool loading;
+  final VoidCallback onPressed;
 
   const CustomButton({
     super.key,
@@ -16,31 +16,24 @@ class CustomButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 55,
       width: double.infinity,
+      height: 56,
       child: ElevatedButton(
         onPressed: loading ? null : onPressed,
         style: ElevatedButton.styleFrom(
-          backgroundColor: AppColors.gold,
+          backgroundColor: const Color(0xffE0AF3D),
           foregroundColor: Colors.black,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(15),
-          ),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
+          elevation: 0,
         ),
         child: loading
             ? const SizedBox(
-          width: 22,
-          height: 22,
-          child: CircularProgressIndicator(
-            strokeWidth: 2,
-            color: Colors.black,
-          ),
+          width: 22, height: 22,
+          child: CircularProgressIndicator(strokeWidth: 2, color: Colors.black54),
         )
             : Text(
           title,
-          style: const TextStyle(
-            fontWeight: FontWeight.bold,
-          ),
+          style: GoogleFonts.montserrat(fontWeight: FontWeight.bold, fontSize: 14, letterSpacing: 1),
         ),
       ),
     );

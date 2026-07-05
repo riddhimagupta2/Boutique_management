@@ -49,7 +49,7 @@ class AuthController extends GetxController {
         password: passwordController.text.trim(),
       );
 
-      Get.offAllNamed(AppRoutes.dashboard);
+      Get.offAllNamed(AppRoutes.shell);
 
       Get.snackbar(
         "Success",
@@ -84,7 +84,7 @@ class AuthController extends GetxController {
         password: passwordController.text.trim(),
       );
 
-      Get.offAllNamed(AppRoutes.dashboard);
+      Get.offAllNamed(AppRoutes.shell);
 
       Get.snackbar(
         "Success",

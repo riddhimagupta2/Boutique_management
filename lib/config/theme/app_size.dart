@@ -1,40 +1,70 @@
 import 'package:flutter/material.dart';
+import 'app_responsive.dart';
 
-class Breakpoints {
-  static const double mobile  = 600;
-  static const double tablet  = 1024;
-}
+class AppSizes {
+  AppSizes._();
 
-class ResponsiveLayout extends StatelessWidget {
-  final Widget mobile;
-  final Widget? tablet;
-  final Widget? desktop;
+  static const double radiusXS = 6;
+  static const double radiusS  = 10;
+  static const double radiusM  = 14;
+  static const double radiusL  = 18;
+  static const double radiusXL = 24;
 
-  const ResponsiveLayout({
-    super.key,
-    required this.mobile,
-    this.tablet,
-    this.desktop,
-  });
+  static const double iconS  = 16;
+  static const double iconM  = 20;
+  static const double iconL  = 24;
+  static const double iconXL = 32;
 
-  @override
-  Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final width = constraints.maxWidth;
-        if (width >= Breakpoints.tablet)  return desktop ?? tablet ?? mobile;
-        if (width >= Breakpoints.mobile)  return tablet ?? mobile;
-        return mobile;
-      },
-    );
+  static double screenPadding(BuildContext ctx) {
+    final w = MediaQuery.of(ctx).size.width;
+    if (w >= Breakpoints.desktop) return 40;
+    if (w >= Breakpoints.tablet)  return 24;
+    return 16;
   }
-}
 
-extension ResponsiveContext on BuildContext {
-  bool get isMobile  => screenWidth <  Breakpoints.mobile;
-  bool get isTablet  => screenWidth <  Breakpoints.tablet;
-  bool get isDesktop => screenWidth >= Breakpoints.tablet;
-  double get screenWidth => MediaQuery.of(this).size.width;
-  double get screenHeight => MediaQuery.of(this).size.height;
-  double get horizontalPadding => isMobile ? 16 : isTablet ? 24 : 36;
+  static double sectionGap(BuildContext ctx) {
+    final w = MediaQuery.of(ctx).size.width;
+    if (w >= Breakpoints.desktop) return 40;
+    if (w >= Breakpoints.tablet)  return 32;
+    return 24;
+  }
+
+  static double cardGap(BuildContext ctx) {
+    final w = MediaQuery.of(ctx).size.width;
+    if (w >= Breakpoints.desktop) return 20;
+    if (w >= Breakpoints.tablet)  return 18;
+    return 14;
+  }
+
+  static double title(BuildContext ctx) {
+    final w = MediaQuery.of(ctx).size.width;
+    if (w >= Breakpoints.desktop) return 38;
+    if (w >= Breakpoints.tablet)  return 32;
+    return 26;
+  }
+
+  static double heading(BuildContext ctx) {
+    final w = MediaQuery.of(ctx).size.width;
+    if (w >= Breakpoints.desktop) return 24;
+    if (w >= Breakpoints.tablet)  return 22;
+    return 18;
+  }
+
+  static double body(BuildContext ctx) {
+    final w = MediaQuery.of(ctx).size.width;
+    if (w >= Breakpoints.desktop) return 16;
+    if (w >= Breakpoints.tablet)  return 15;
+    return 13;
+  }
+
+  static double caption(BuildContext ctx) {
+    final w = MediaQuery.of(ctx).size.width;
+    if (w >= Breakpoints.desktop) return 12;
+    if (w >= Breakpoints.tablet)  return 11;
+    return 10;
+  }
+
+  static double buttonHeight(BuildContext ctx) {
+    return MediaQuery.of(ctx).size.width >= Breakpoints.tablet ? 58 : 52;
+  }
 }
