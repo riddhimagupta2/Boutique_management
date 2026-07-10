@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../controller/splash_controller.dart';
@@ -14,44 +15,43 @@ class SplashView extends GetView<SplashController> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            // Logo placeholder — replace with Image.asset if you have logo
             Container(
-              width: 90,
-              height: 90,
+              width: 90.w,
+              height: 90.h,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                border: Border.all(color: const Color(0xffC8A24C), width: 1.5),
+                border: Border.all(color: const Color(0xffC8A24C), width: 1.5.r),
               ),
-              child: const Icon(
-                Icons.diamond_outlined,
-                color: Color(0xffC8A24C),
-                size: 40,
+              child: Icon(
+                Icons.content_cut_outlined,
+                color: const Color(0xffC8A24C),
+                size: 40.sp,
               ),
             ),
-            const SizedBox(height: 24),
+            SizedBox(height: 24.h),
             Text(
               'BOUTIQUE',
               style: GoogleFonts.montserrat(
                 color: const Color(0xffC8A24C),
                 letterSpacing: 8,
-                fontSize: 18,
+                fontSize: 18.sp,
                 fontWeight: FontWeight.w500,
               ),
             ),
-            const SizedBox(height: 8),
+            SizedBox(height: 8.h),
             Text(
               'House',
               style: GoogleFonts.cormorantGaramond(
                 color: Colors.white38,
-                fontSize: 16,
+                fontSize: 16.sp,
                 letterSpacing: 4,
               ),
             ),
-            const SizedBox(height: 60),
-            const SizedBox(
-              width: 24,
-              height: 24,
-              child: CircularProgressIndicator(
+            SizedBox(height: 60.h),
+            SizedBox(
+              width: 24.w,
+              height: 24.h,
+              child: const CircularProgressIndicator(
                 strokeWidth: 1.5,
                 color: Color(0xffC8A24C),
               ),

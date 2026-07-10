@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../config/theme/app_colour.dart';
 import '../../config/theme/app_size.dart';
@@ -21,14 +22,14 @@ class RevenueBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.all(AppSizes.cardGap(context) + 4),
+      padding: EdgeInsets.all((AppSizes.cardGap(context) + 4).r),
       decoration: BoxDecoration(
         gradient: const LinearGradient(
           colors: [Color(0xFF1A1410), Color(0xFF2D2015)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
-        borderRadius: BorderRadius.circular(AppSizes.radiusL),
+        borderRadius: BorderRadius.circular(AppSizes.radiusL.r),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -36,10 +37,10 @@ class RevenueBanner extends StatelessWidget {
           Text(
             'REVENUE OVERVIEW',
             style: GoogleFonts.montserrat(
-              fontSize: 9, color: Colors.white38, letterSpacing: 2,
+              fontSize: 9.sp, color: Colors.white38, letterSpacing: 2,
             ),
           ),
-          const SizedBox(height: 12),
+          SizedBox(height: 12.h),
           Row(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
@@ -50,20 +51,20 @@ class RevenueBanner extends StatelessWidget {
                     Text(
                       AppHelpers.rupees(revenue),
                       style: GoogleFonts.poppins(
-                        fontSize: AppSizes.title(context),
+                        fontSize: AppSizes.title(context).sp,
                         fontWeight: FontWeight.bold,
                         color: Colors.white,
                       ),
                     ),
-                    const SizedBox(height: 4),
+                    SizedBox(height: 4.h),
                     Row(
                       children: [
-                        const Icon(Icons.trending_up, color: Color(0xFF9AAB8E), size: 14),
-                        const SizedBox(width: 4),
+                        Icon(Icons.trending_up, color: const Color(0xFF9AAB8E), size: 14.sp),
+                        SizedBox(width: 4.w),
                         Text(
                           '+${growth.toStringAsFixed(1)}% this month',
                           style: GoogleFonts.poppins(
-                            fontSize: 11, color: const Color(0xFF9AAB8E),
+                            fontSize: 11.sp, color: const Color(0xFF9AAB8E),
                           ),
                         ),
                       ],
@@ -71,12 +72,12 @@ class RevenueBanner extends StatelessWidget {
                   ],
                 ),
               ),
-              const SizedBox(width: 16),
+              SizedBox(width: 16.w),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   _MiniStat(label: 'CUSTOMERS', value: '$customers', color: AppColors.gold),
-                  const SizedBox(height: 8),
+                  SizedBox(height: 8.h),
                   _MiniStat(label: 'THIS WEEK', value: '$orders', color: AppColors.info),
                 ],
               ),
@@ -98,9 +99,9 @@ class _MiniStat extends StatelessWidget {
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.end,
     children: [
-      Text(label, style: GoogleFonts.montserrat(fontSize: 8, color: Colors.white38, letterSpacing: 1)),
-      const SizedBox(height: 2),
-      Text(value, style: GoogleFonts.poppins(fontSize: 18, fontWeight: FontWeight.bold, color: color)),
+      Text(label, style: GoogleFonts.montserrat(fontSize: 8.sp, color: Colors.white38, letterSpacing: 1)),
+      SizedBox(height: 2.h),
+      Text(value, style: GoogleFonts.poppins(fontSize: 18.sp, fontWeight: FontWeight.bold, color: color)),
     ],
   );
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../config/theme/app_colour.dart';
 import '../utils/app_helpers.dart';
 import '../models/order_model.dart';
@@ -19,7 +20,7 @@ class OrderListTile extends StatelessWidget {
       child: Container(
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(12.r),
           border: Border.all(
             color: isOverdue
                 ? AppColors.overdue.withOpacity(0.3)
@@ -29,7 +30,7 @@ class OrderListTile extends StatelessWidget {
           ),
         ),
         child: Padding(
-          padding: const EdgeInsets.all(14),
+          padding: EdgeInsets.all(14.r),
           child: Row(
             children: [
               Expanded(
@@ -38,26 +39,26 @@ class OrderListTile extends StatelessWidget {
                   children: [
                     Text(
                       order.orderNumber,
-                      style: const TextStyle(
-                        fontSize: 11,
+                      style: TextStyle(
+                        fontSize: 11.sp,
                         color: AppColors.gold,
                         fontWeight: FontWeight.w600,
                         letterSpacing: 0.5,
                       ),
                     ),
-                    const SizedBox(height: 3),
+                    SizedBox(height: 3.h),
                     Text(
                       order.customerName,
-                      style: const TextStyle(
-                        fontSize: 14,
+                      style: TextStyle(
+                        fontSize: 14.sp,
                         fontWeight: FontWeight.w500,
                       ),
                     ),
-                    const SizedBox(height: 2),
+                    SizedBox(height: 2.h),
                     Text(
                       '${order.items.length} items · ${Helpers.rupees(order.balanceAmount)} due',
-                      style: const TextStyle(
-                        fontSize: 11,
+                      style: TextStyle(
+                        fontSize: 11.sp,
                         color: AppColors.stone,
                       ),
                     ),
@@ -68,11 +69,11 @@ class OrderListTile extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   StatusChip(status: order.status),
-                  const SizedBox(height: 6),
+                  SizedBox(height: 6.h),
                   Text(
                     Helpers.deliveryLabel(order.deliveryDate),
                     style: TextStyle(
-                      fontSize: 11,
+                      fontSize: 11.sp,
                       fontWeight: FontWeight.w500,
                       color: isOverdue
                           ? AppColors.overdue

@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../config/theme/app_colour.dart';
@@ -19,8 +20,8 @@ class RecentOrders extends StatelessWidget {
       if (orders.isEmpty) {
         return Center(
           child: Padding(
-            padding: const EdgeInsets.all(20),
-            child: Text('No orders yet', style: GoogleFonts.poppins(color: AppColors.textSecondary)),
+            padding: EdgeInsets.all(20.r),
+            child: Text('No orders yet', style: GoogleFonts.poppins(color: AppColors.textSecondary, fontSize: 13.sp)),
           ),
         );
       }
@@ -30,11 +31,11 @@ class RecentOrders extends StatelessWidget {
           return GestureDetector(
             onTap: () => Get.toNamed(AppRoutes.orderDetail, arguments: o.id),
             child: Container(
-              margin: EdgeInsets.only(bottom: AppSizes.cardGap(context) - 4),
-              padding: EdgeInsets.all(AppSizes.cardGap(context)),
+              margin: EdgeInsets.only(bottom: (AppSizes.cardGap(context) - 4).h),
+              padding: EdgeInsets.all(AppSizes.cardGap(context).r),
               decoration: BoxDecoration(
                 color: AppColors.card,
-                borderRadius: BorderRadius.circular(AppSizes.radiusM),
+                borderRadius: BorderRadius.circular(AppSizes.radiusM.r),
                 border: Border.all(color: AppColors.border),
               ),
               child: Row(
@@ -44,10 +45,10 @@ class RecentOrders extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(o.orderNumber,
-                            style: GoogleFonts.poppins(fontWeight: FontWeight.w700, fontSize: 13, color: AppColors.textPrimary)),
-                        const SizedBox(height: 2),
+                            style: GoogleFonts.poppins(fontWeight: FontWeight.w700, fontSize: 13.sp, color: AppColors.textPrimary)),
+                        SizedBox(height: 2.h),
                         Text(o.customerName,
-                            style: GoogleFonts.poppins(fontSize: 11, color: AppColors.textSecondary)),
+                            style: GoogleFonts.poppins(fontSize: 11.sp, color: AppColors.textSecondary)),
                       ],
                     ),
                   ),
@@ -55,11 +56,11 @@ class RecentOrders extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
                       StatusChip(status: o.status),
-                      const SizedBox(height: 4),
+                      SizedBox(height: 4.h),
                       Text(
                         AppHelpers.deliveryLabel(o.deliveryDate),
                         style: GoogleFonts.poppins(
-                          fontSize: 10,
+                          fontSize: 10.sp,
                           color: AppHelpers.deliveryColor(o.deliveryDate, o.isDelivered),
                         ),
                       ),

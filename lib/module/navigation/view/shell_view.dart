@@ -7,8 +7,6 @@ import '../../customer/view/customers_view.dart';
 import '../../dashboard/view/dashboard_view.dart';
 import '../../deliveries/view/deliveries_view.dart';
 import '../../order/view/orders_view.dart';
-
-import '../../profile/view/profile_view.dart';
 import '../../report/view/reports_view.dart';
 import '../controller/shell_controller.dart';
 import '../widgets/bottom_nav.dart';
@@ -46,8 +44,6 @@ class ShellView extends GetView<ShellController> {
         ),
 
         floatingActionButton: _fab(controller.currentIndex.value),
-
-        floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
 
         bottomNavigationBar: BoutiqueBottomNavigation(
           currentIndex: controller.currentIndex.value,

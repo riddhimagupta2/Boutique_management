@@ -109,7 +109,7 @@ class ProfileController extends GetxController {
     try {
       isLoading.value = true;
       // Backup mock delay
-      await Future.delayed(const Duration(seconds: 15));
+      await Future.delayed(const Duration(seconds: 2));
       Get.snackbar(
         "Backup Successful",
         "Your data has been successfully backed up to secure Cloud Storage.",
@@ -126,7 +126,7 @@ class ProfileController extends GetxController {
     try {
       isLoading.value = true;
       // Restore mock delay
-      await Future.delayed(const Duration(seconds: 15));
+      await Future.delayed(const Duration(seconds: 2));
       Get.snackbar(
         "Restore Successful",
         "Your data has been restored from Cloud Storage.",

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../config/theme/app_colour.dart';
@@ -15,56 +16,61 @@ class CustomersView extends GetView<CustomerController> {
       floatingActionButton: FloatingActionButton(
         backgroundColor: Colors.black,
         onPressed: controller.startAdd,
-        child: const Icon(Icons.person_add, color: Colors.white),
+        child: Icon(Icons.person_add, color: Colors.white, size: 24.sp),
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
 
       body: SafeArea(
         child: Column(
           children: [
-            // ── Header ────────────────────────────────────────────────────
             Padding(
-              padding: const EdgeInsets.fromLTRB(20, 20, 20, 12),
+              padding: EdgeInsets.fromLTRB(20.w, 20.h, 20.w, 12.h),
               child: Row(
                 children: [
                   Text(
                     'Customers',
                     style: GoogleFonts.playfairDisplay(
-                      fontSize: 26,
+                      fontSize: 26.sp,
                       fontWeight: FontWeight.bold,
                       color: AppColors.ink,
                     ),
                   ),
                   const Spacer(),
-                  Obx(() => Container(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 10, vertical: 4),
-                    decoration: BoxDecoration(
-                      color: AppColors.goldLight,
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: Text(
-                      '${controller.customers.length}',
-                      style: GoogleFonts.poppins(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.goldDark,
+                  Obx(
+                    () => Container(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 10.w,
+                        vertical: 4.h,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppColors.goldLight,
+                        borderRadius: BorderRadius.circular(20.r),
+                      ),
+                      child: Text(
+                        '${controller.customers.length}',
+                        style: GoogleFonts.poppins(
+                          fontSize: 13.sp,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.goldDark,
+                        ),
                       ),
                     ),
-                  )),
+                  ),
                 ],
               ),
             ),
 
-            // ── Search ────────────────────────────────────────────────────
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
+              padding: EdgeInsets.symmetric(horizontal: 20.w),
               child: TextField(
                 controller: controller.searchCtrl,
                 decoration: InputDecoration(
                   hintText: 'Search by name or mobile…',
-                  prefixIcon:
-                  const Icon(Icons.search, color: AppColors.stone),
+                  prefixIcon: Icon(
+                    Icons.search,
+                    color: AppColors.stone,
+                    size: 20.sp,
+                  ),
                   suffixIcon: ValueListenableBuilder<TextEditingValue>(
                     valueListenable: controller.searchCtrl,
                     builder: (_, value, __) {
@@ -73,7 +79,7 @@ class CustomersView extends GetView<CustomerController> {
                       }
 
                       return IconButton(
-                        icon: const Icon(Icons.clear),
+                        icon: Icon(Icons.clear, size: 20.sp),
                         onPressed: controller.searchCtrl.clear,
                       );
                     },
@@ -81,38 +87,83 @@ class CustomersView extends GetView<CustomerController> {
                 ),
               ),
             ),
-            const SizedBox(height: 12),
+            SizedBox(height: 12.h),
 
-            // ── List ──────────────────────────────────────────────────────
             Expanded(
               child: Obx(() {
+                if (controller.initialLoading.value) {
+                  return const Center(child: CircularProgressIndicator());
+                }
                 final list = controller.filtered;
                 if (list.isEmpty) {
                   return Center(
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        const Icon(Icons.people_outline,
-                            size: 60, color: AppColors.dust),
-                        const SizedBox(height: 12),
-                        Text('No customers yet',
-                            style: GoogleFonts.poppins(color: AppColors.stone)),
+                        Icon(
+                          Icons.people_outline,
+                          size: 60.sp,
+                          color: AppColors.dust,
+                        ),
+                        SizedBox(height: 12.h),
+                        Text(
+                          'No customers yet',
+                          style: GoogleFonts.poppins(
+                            color: AppColors.stone,
+                            fontSize: 14.sp,
+                          ),
+                        ),
                       ],
                     ),
                   );
                 }
-                return ListView.separated(
-                  padding:
-                  const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
-                  itemCount: list.length,
-                  separatorBuilder: (_, __) => const SizedBox(height: 8),
-                  itemBuilder: (_, i) => _CustomerTile(
-                    customer: list[i],
-                    onEdit: () => controller.startEdit(list[i]),
-                    onDelete: () => controller.delete(list[i].id),
-                    onTap: () => Get.toNamed('/customer-detail',
-                        arguments: list[i].id),
-                  ),
+                return LayoutBuilder(
+                  builder: (context, constraints) {
+                    final width = constraints.maxWidth;
+                    if (width > 600) {
+                      final columns = width > 900 ? 3 : 2;
+                      return GridView.builder(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 20.w,
+                          vertical: 10.h,
+                        ),
+                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: columns,
+                          crossAxisSpacing: 16.w,
+                          mainAxisSpacing: 16.h,
+                          childAspectRatio: 2.8,
+                        ),
+                        itemCount: list.length,
+                        itemBuilder: (_, i) => _CustomerTile(
+                          customer: list[i],
+                          onEdit: () => controller.startEdit(list[i]),
+                          onDelete: () => controller.delete(list[i].id),
+                          onTap: () => Get.toNamed(
+                            '/customer-detail',
+                            arguments: list[i].id,
+                          ),
+                        ),
+                      );
+                    } else {
+                      return ListView.separated(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 20.w,
+                          vertical: 4.h,
+                        ),
+                        itemCount: list.length,
+                        separatorBuilder: (_, __) => SizedBox(height: 8.h),
+                        itemBuilder: (_, i) => _CustomerTile(
+                          customer: list[i],
+                          onEdit: () => controller.startEdit(list[i]),
+                          onDelete: () => controller.delete(list[i].id),
+                          onTap: () => Get.toNamed(
+                            '/customer-detail',
+                            arguments: list[i].id,
+                          ),
+                        ),
+                      );
+                    }
+                  },
                 );
               }),
             ),
@@ -140,52 +191,60 @@ class _CustomerTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(14),
+      borderRadius: BorderRadius.circular(14.r),
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
         decoration: BoxDecoration(
           color: AppColors.white,
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(14.r),
           border: Border.all(color: AppColors.dust),
         ),
         child: Row(
           children: [
-            // Avatar
             CircleAvatar(
-              radius: 22,
+              radius: 22.r,
               backgroundColor: AppColors.goldLight,
               child: Text(
-                customer.name.isNotEmpty
-                    ? customer.name[0].toUpperCase()
-                    : '?',
+                customer.name.isNotEmpty ? customer.name[0].toUpperCase() : '?',
                 style: GoogleFonts.poppins(
                   fontWeight: FontWeight.bold,
                   color: AppColors.goldDark,
-                  fontSize: 18,
+                  fontSize: 18.sp,
                 ),
               ),
             ),
-            const SizedBox(width: 14),
+            SizedBox(width: 14.w),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(customer.name,
-                      style: GoogleFonts.poppins(
-                          fontWeight: FontWeight.w600,
-                          color: AppColors.ink,
-                          fontSize: 14)),
-                  const SizedBox(height: 2),
-                  Text(customer.mobile,
-                      style: GoogleFonts.poppins(
-                          color: AppColors.stone, fontSize: 12)),
+                  Text(
+                    customer.name,
+                    style: GoogleFonts.poppins(
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.ink,
+                      fontSize: 14.sp,
+                    ),
+                  ),
+                  SizedBox(height: 2.h),
+                  Text(
+                    customer.mobile,
+                    style: GoogleFonts.poppins(
+                      color: AppColors.stone,
+                      fontSize: 12.sp,
+                    ),
+                  ),
                   if (customer.address.isNotEmpty) ...[
-                    const SizedBox(height: 2),
-                    Text(customer.address,
-                        style: GoogleFonts.poppins(
-                            color: AppColors.stone, fontSize: 11),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis),
+                    SizedBox(height: 2.h),
+                    Text(
+                      customer.address,
+                      style: GoogleFonts.poppins(
+                        color: AppColors.stone,
+                        fontSize: 11.sp,
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
                   ],
                 ],
               ),
@@ -198,11 +257,11 @@ class _CustomerTile extends StatelessWidget {
               itemBuilder: (_) => const [
                 PopupMenuItem(value: 'edit', child: Text('Edit')),
                 PopupMenuItem(
-                    value: 'delete',
-                    child:
-                    Text('Delete', style: TextStyle(color: Colors.red))),
+                  value: 'delete',
+                  child: Text('Delete', style: TextStyle(color: Colors.red)),
+                ),
               ],
-              icon: const Icon(Icons.more_vert, color: AppColors.stone),
+              icon: Icon(Icons.more_vert, color: AppColors.stone, size: 20.sp),
             ),
           ],
         ),

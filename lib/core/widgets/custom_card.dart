@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../config/theme/app_colour.dart';
 import '../../config/theme/app_size.dart';
@@ -23,7 +24,7 @@ class StatCard extends StatelessWidget {
       padding: EdgeInsets.all(AppSizes.cardGap(context)),
       decoration: BoxDecoration(
         color: AppColors.card,
-        borderRadius: BorderRadius.circular(AppSizes.radiusL),
+        borderRadius: BorderRadius.circular(AppSizes.radiusL.r),
         border: Border.all(color: AppColors.border),
         boxShadow: const [
           BoxShadow(color: Color(0x06000000), blurRadius: 8, offset: Offset(0, 2)),
@@ -35,38 +36,38 @@ class StatCard extends StatelessWidget {
           Row(
             children: [
               Container(
-                padding: const EdgeInsets.all(8),
+                padding: EdgeInsets.all(8.r),
                 decoration: BoxDecoration(
                   color: color.withOpacity(0.12),
-                  borderRadius: BorderRadius.circular(AppSizes.radiusS),
+                  borderRadius: BorderRadius.circular(AppSizes.radiusS.r),
                 ),
-                child: Icon(icon, color: color, size: AppSizes.iconM),
+                child: Icon(icon, color: color, size: AppSizes.iconM.sp),
               ),
               const Spacer(),
               Container(
-                width: 4,
-                height: 24,
+                width: 4.w,
+                height: 24.h,
                 decoration: BoxDecoration(
                   color: color,
-                  borderRadius: BorderRadius.circular(2),
+                  borderRadius: BorderRadius.circular(2.r),
                 ),
               ),
             ],
           ),
-          const Spacer(),
+          SizedBox(height: 12.h),
           Text(
             value,
             style: GoogleFonts.poppins(
-              fontSize: AppSizes.title(context) - 4,
+              fontSize: (AppSizes.title(context) - 4).sp,
               fontWeight: FontWeight.bold,
               color: AppColors.textPrimary,
             ),
           ),
-          const SizedBox(height: 2),
+          SizedBox(height: 2.h),
           Text(
             title,
             style: GoogleFonts.poppins(
-              fontSize: AppSizes.caption(context),
+              fontSize: AppSizes.caption(context).sp,
               color: AppColors.textSecondary,
             ),
             maxLines: 2,

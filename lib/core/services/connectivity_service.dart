@@ -58,7 +58,7 @@ class ConnectivityService extends GetxService {
       message: "You are operating offline. All changes will be synced once you reconnect.",
       backgroundColor: AppColors.overdue,
       icon: const Icon(Icons.wifi_off_outlined, color: Colors.white),
-      duration: const Duration(days: 1), // Persistent until online
+      duration: const Duration(days: 1),
       isDismissible: false,
     );
   }

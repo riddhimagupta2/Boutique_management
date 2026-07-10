@@ -11,11 +11,11 @@ class ReportController extends GetxController {
   final RxList<OrderModel> filteredOrders = <OrderModel>[].obs;
   final RxBool isLoading = false.obs;
 
-  // Filters
-  final RxString selectedDateFilter = 'This Month'.obs; // Today, Last 7 Days, This Month, Custom
+  
+  final RxString selectedDateFilter = 'This Month'.obs; 
   final Rx<DateTimeRange?> customDateRange = Rx<DateTimeRange?>(null);
 
-  // Computed Values
+  
   final RxDouble totalRevenue = 0.0.obs;
   final RxDouble totalCollected = 0.0.obs;
   final RxDouble totalBalance = 0.0.obs;
@@ -25,14 +25,14 @@ class ReportController extends GetxController {
   final RxInt pendingCount = 0.obs;
   final RxInt overdueCount = 0.obs;
 
-  // Charts data structures
+  
   final RxMap<String, double> revenueMonthlyMap = <String, double>{}.obs;
   final RxMap<String, int> workTypeAnalyticsMap = <String, int>{}.obs;
 
   @override
   void onInit() {
     super.onInit();
-    // Fetch orders stream
+    
     fetchOrders();
   }
 
@@ -117,14 +117,14 @@ class ReportController extends GetxController {
         }
       }
 
-      // Group revenue by Month/Year (e.g. "Jul 2026")
+      
       final monthName = DateFormat('MMM yyyy').format(order.createdAt);
       tempMonthlyRev[monthName] = (tempMonthlyRev[monthName] ?? 0.0) + order.totalAmount;
 
-      // Group work types
+      
       for (var item in order.items) {
         final key = item.workType.trim().capitalizeFirst ?? item.workType.trim();
-        tempWorkType[key] = (tempWorkType[key] ?? 0) + item.quantity;
+        tempWorkType[key] = (tempWorkType[key] ?? 0) + 1;
       }
     }
 

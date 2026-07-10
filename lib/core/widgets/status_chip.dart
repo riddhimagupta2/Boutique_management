@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../config/theme/app_colour.dart';
 
@@ -28,14 +29,14 @@ class StatusChip extends StatelessWidget {
     final fg    = AppColors.statusChipFg[status] ?? AppColors.stone;
     final label = kStatusLabels[status] ?? _cap(status);
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
       decoration: BoxDecoration(
         color: bg,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(20.r),
       ),
       child: Text(
         label,
-        style: GoogleFonts.poppins(fontSize: 10, fontWeight: FontWeight.w600, color: fg),
+        style: GoogleFonts.poppins(fontSize: 10.sp, fontWeight: FontWeight.w600, color: fg),
       ),
     );
   }

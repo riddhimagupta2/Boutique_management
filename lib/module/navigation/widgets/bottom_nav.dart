@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../config/theme/app_colour.dart';
@@ -18,16 +19,16 @@ class BoutiqueBottomNavigation extends StatelessWidget {
     final width = MediaQuery.of(context).size.width;
 
     final horizontalPadding = width >= 1200
-        ? 48.0
+        ? 48.0.w
         : width >= 900
-        ? 32.0
+        ? 32.0.w
         : 0.0;
 
     return Material(
       elevation: 10,
       color: Colors.white,
       child: Container(
-        height: 92,
+        height: 72.h,
         padding: EdgeInsets.symmetric(horizontal: horizontalPadding),
         decoration: const BoxDecoration(
           color: Colors.white,
@@ -44,7 +45,7 @@ class BoutiqueBottomNavigation extends StatelessWidget {
           padding: EdgeInsets.zero,
           surfaceTintColor: Colors.transparent,
           shape: const CircularNotchedRectangle(),
-          notchMargin: 8,
+          notchMargin: 8.r,
           child: Row(
             children: [
               _NavItem(
@@ -63,9 +64,14 @@ class BoutiqueBottomNavigation extends StatelessWidget {
                 activeIcon: Icons.receipt_long,
                 onTap: onTap,
               ),
-
-              const Spacer(),
-
+              _NavItem(
+                index: 2,
+                currentIndex: currentIndex,
+                label: "Customers",
+                icon: Icons.people_outline,
+                activeIcon: Icons.people,
+                onTap: onTap,
+              ),
               _NavItem(
                 index: 3,
                 currentIndex: currentIndex,
@@ -114,9 +120,9 @@ class _NavItem extends StatelessWidget {
     return Expanded(
       child: InkWell(
         onTap: () => onTap(index),
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(14.r),
         child: SizedBox(
-          height: 102,
+          height: 72.h,
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
@@ -125,17 +131,17 @@ class _NavItem extends StatelessWidget {
                 child: Icon(
                   active ? activeIcon : icon,
                   key: ValueKey(active),
-                  size: 24,
+                  size: 20.sp,
                   color: active
                       ? AppColors.primary
                       : AppColors.textSecondary,
                 ),
               ),
-              const SizedBox(height: 4),
+              SizedBox(height: 4.h),
               Text(
                 label,
                 style: GoogleFonts.poppins(
-                  fontSize: 11,
+                  fontSize: 10.sp,
                   fontWeight:
                   active ? FontWeight.w600 : FontWeight.w400,
                   color: active

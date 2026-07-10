@@ -28,6 +28,19 @@ class AppHelpers {
   static String formatCurrency(num amount) => _currency.format(amount);
   static String rupees(double amount) => _currency.format(amount.toInt());
 
+  static String formatCompactCurrency(num amount) {
+    if (amount >= 10000000) {
+      return '₹${(amount / 10000000).toStringAsFixed(1)}Cr';
+    }
+    if (amount >= 100000) {
+      return '₹${(amount / 100000).toStringAsFixed(1)}L';
+    }
+    if (amount >= 1000) {
+      return '₹${(amount / 1000).toStringAsFixed(1)}k';
+    }
+    return '₹${amount.toStringAsFixed(0)}';
+  }
+
   static String greeting() {
     final h = DateTime.now().hour;
     if (h >= 5 && h < 12) return 'Good Morning';

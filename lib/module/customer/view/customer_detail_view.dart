@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../config/theme/app_colour.dart';
@@ -21,6 +22,7 @@ class CustomerDetailView extends StatelessWidget {
       appBar: AppBar(
         title: Text('Customer Details',
             style: GoogleFonts.playfairDisplay(
+                fontSize: 20.sp,
                 fontWeight: FontWeight.bold, color: AppColors.ink)),
         backgroundColor: AppColors.background,
         elevation: 0,
@@ -36,127 +38,130 @@ class CustomerDetailView extends StatelessWidget {
           if (c == null) {
             return const Center(child: Text('Customer not found'));
           }
-          return SingleChildScrollView(
-            padding: const EdgeInsets.all(20),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // Profile card
-                Container(
-                  padding: const EdgeInsets.all(20),
-                  decoration: BoxDecoration(
-                    color: AppColors.white,
-                    borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: AppColors.dust),
-                  ),
-                  child: Row(
-                    children: [
-                      CircleAvatar(
-                        radius: 30,
-                        backgroundColor: AppColors.goldLight,
-                        child: Text(
-                          c.name[0].toUpperCase(),
-                          style: GoogleFonts.poppins(
-                              fontSize: 24,
-                              fontWeight: FontWeight.bold,
-                              color: AppColors.goldDark),
-                        ),
-                      ),
-                      const SizedBox(width: 16),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(c.name,
-                                style: GoogleFonts.poppins(
-                                    fontSize: 18,
-                                    fontWeight: FontWeight.w600,
-                                    color: AppColors.ink)),
-                            if (c.mobile.isNotEmpty)
-                              Text(c.mobile,
-                                  style: GoogleFonts.poppins(
-                                      color: AppColors.stone, fontSize: 13)),
-                            if (c.address.isNotEmpty)
-                              Text(c.address,
-                                  style: GoogleFonts.poppins(
-                                      color: AppColors.stone, fontSize: 12)),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-
-                const SizedBox(height: 16),
-
-                // Measurements
-                if (c.measurements.isNotEmpty) ...[
-                  _buildMeasurements(c.measurements),
-                  const SizedBox(height: 16),
-                ],
-
-                // Notes
-                if (c.notes.isNotEmpty) ...[
+          return ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 600),
+            child: SingleChildScrollView(
+              padding: EdgeInsets.all(20.r),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Profile card
                   Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.all(16),
+                    padding: EdgeInsets.all(20.r),
                     decoration: BoxDecoration(
-                      color: AppColors.parch,
-                      borderRadius: BorderRadius.circular(14),
+                      color: AppColors.white,
+                      borderRadius: BorderRadius.circular(16.r),
                       border: Border.all(color: AppColors.dust),
                     ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                    child: Row(
                       children: [
-                        Text('NOTES',
-                            style: GoogleFonts.montserrat(
-                                fontSize: 10,
-                                letterSpacing: 2,
-                                color: AppColors.stone)),
-                        const SizedBox(height: 6),
-                        Text(c.notes,
+                        CircleAvatar(
+                          radius: 30.r,
+                          backgroundColor: AppColors.goldLight,
+                          child: Text(
+                            c.name[0].toUpperCase(),
                             style: GoogleFonts.poppins(
-                                color: AppColors.ink, fontSize: 13)),
+                                fontSize: 24.sp,
+                                fontWeight: FontWeight.bold,
+                                color: AppColors.goldDark),
+                          ),
+                        ),
+                        SizedBox(width: 16.w),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(c.name,
+                                  style: GoogleFonts.poppins(
+                                      fontSize: 18.sp,
+                                      fontWeight: FontWeight.w600,
+                                      color: AppColors.ink)),
+                              if (c.mobile.isNotEmpty)
+                                Text(c.mobile,
+                                    style: GoogleFonts.poppins(
+                                        color: AppColors.stone, fontSize: 13.sp)),
+                              if (c.address.isNotEmpty)
+                                Text(c.address,
+                                    style: GoogleFonts.poppins(
+                                        color: AppColors.stone, fontSize: 12.sp)),
+                            ],
+                          ),
+                        ),
                       ],
                     ),
                   ),
-                  const SizedBox(height: 16),
-                ],
 
-                // Order history
-                Text('ORDER HISTORY',
-                    style: GoogleFonts.montserrat(
-                        fontSize: 10,
-                        letterSpacing: 2,
-                        color: AppColors.stone,
-                        fontWeight: FontWeight.w600)),
-                const SizedBox(height: 10),
+                  SizedBox(height: 16.h),
 
-                StreamBuilder(
-                  stream: repo.orderHistory(customerId),
-                  builder: (_, snap) {
-                    if (!snap.hasData) {
-                      return const Center(
-                          child: CircularProgressIndicator(strokeWidth: 1.5));
-                    }
-                    final orders = snap.data!
-                        .map((d) => OrderModel.fromDoc(d))
-                        .toList();
-                    if (orders.isEmpty) {
-                      return Center(
-                          child: Text('No orders yet',
+                  // Measurements
+                  if (c.measurements.isNotEmpty) ...[
+                    _buildMeasurements(c.measurements),
+                    SizedBox(height: 16.h),
+                  ],
+
+                  // Notes
+                  if (c.notes.isNotEmpty) ...[
+                    Container(
+                      width: double.infinity,
+                      padding: EdgeInsets.all(16.r),
+                      decoration: BoxDecoration(
+                        color: AppColors.parch,
+                        borderRadius: BorderRadius.circular(14.r),
+                        border: Border.all(color: AppColors.dust),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text('NOTES',
+                              style: GoogleFonts.montserrat(
+                                  fontSize: 10.sp,
+                                  letterSpacing: 2,
+                                  color: AppColors.stone)),
+                          SizedBox(height: 6.h),
+                          Text(c.notes,
                               style: GoogleFonts.poppins(
-                                  color: AppColors.stone)));
-                    }
-                    return Column(
-                      children: orders
-                          .map((o) => _OrderHistoryTile(order: o))
-                          .toList(),
-                    );
-                  },
-                ),
-                const SizedBox(height: 80),
-              ],
+                                  color: AppColors.ink, fontSize: 13.sp)),
+                        ],
+                      ),
+                    ),
+                    SizedBox(height: 16.h),
+                  ],
+
+                  // Order history
+                  Text('ORDER HISTORY',
+                      style: GoogleFonts.montserrat(
+                          fontSize: 10.sp,
+                          letterSpacing: 2,
+                          color: AppColors.stone,
+                          fontWeight: FontWeight.w600)),
+                  SizedBox(height: 10.h),
+
+                  StreamBuilder(
+                    stream: repo.orderHistory(customerId),
+                    builder: (_, snap) {
+                      if (!snap.hasData) {
+                        return const Center(
+                            child: CircularProgressIndicator(strokeWidth: 1.5));
+                      }
+                      final orders = snap.data!
+                          .map((d) => OrderModel.fromDoc(d))
+                          .toList();
+                      if (orders.isEmpty) {
+                        return Center(
+                            child: Text('No orders yet',
+                                style: GoogleFonts.poppins(
+                                    color: AppColors.stone)));
+                      }
+                      return Column(
+                        children: orders
+                            .map((o) => _OrderHistoryTile(order: o))
+                            .toList(),
+                      );
+                    },
+                  ),
+                  SizedBox(height: 80.h),
+                ],
+              ),
             ),
           );
         },
@@ -170,10 +175,10 @@ class CustomerDetailView extends StatelessWidget {
         .toList();
     if (entries.isEmpty) return const SizedBox.shrink();
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
         color: AppColors.white,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(14.r),
         border: Border.all(color: AppColors.dust),
       ),
       child: Column(
@@ -181,23 +186,23 @@ class CustomerDetailView extends StatelessWidget {
         children: [
           Text('MEASUREMENTS',
               style: GoogleFonts.montserrat(
-                  fontSize: 10, letterSpacing: 2, color: AppColors.stone)),
-          const SizedBox(height: 12),
+                  fontSize: 10.sp, letterSpacing: 2, color: AppColors.stone)),
+          SizedBox(height: 12.h),
           Wrap(
-            spacing: 12,
-            runSpacing: 8,
+            spacing: 12.w,
+            runSpacing: 8.h,
             children: entries.map((e) {
               return Container(
                 padding:
-                const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
                 decoration: BoxDecoration(
                   color: AppColors.parch,
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: BorderRadius.circular(8.r),
                 ),
                 child: Text(
                   '${_capitalize(e.key)}: ${e.value}"',
                   style: GoogleFonts.poppins(
-                      fontSize: 12, color: AppColors.ink),
+                      fontSize: 12.sp, color: AppColors.ink),
                 ),
               );
             }).toList(),
@@ -220,11 +225,11 @@ class _OrderHistoryTile extends StatelessWidget {
     return GestureDetector(
       onTap: () => Get.toNamed('/order-detail', arguments: order.id),
       child: Container(
-        margin: const EdgeInsets.only(bottom: 8),
-        padding: const EdgeInsets.all(14),
+        margin: EdgeInsets.only(bottom: 8.h),
+        padding: EdgeInsets.all(14.r),
         decoration: BoxDecoration(
           color: AppColors.white,
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(12.r),
           border: Border.all(color: AppColors.dust),
         ),
         child: Row(
@@ -236,13 +241,13 @@ class _OrderHistoryTile extends StatelessWidget {
                   Text(order.orderNumber,
                       style: GoogleFonts.poppins(
                           fontWeight: FontWeight.w600,
-                          fontSize: 13,
+                          fontSize: 13.sp,
                           color: AppColors.ink)),
-                  const SizedBox(height: 2),
+                  SizedBox(height: 2.h),
                   Text(
                     'Delivery: ${Helpers.formatDate(order.deliveryDate)}',
                     style: GoogleFonts.poppins(
-                        fontSize: 11, color: AppColors.stone),
+                        fontSize: 11.sp, color: AppColors.stone),
                   ),
                 ],
               ),

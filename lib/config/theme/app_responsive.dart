@@ -54,7 +54,7 @@ class ResponsiveLayout extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final w = context.width;
-    if (w >= Breakpoints.desktop) return this.desktop ?? tablet ?? mobile;
+    if (w >= Breakpoints.desktop) return desktop ?? tablet ?? mobile;
     if (w >= Breakpoints.tablet)  return tablet ?? mobile;
     return mobile;
   }

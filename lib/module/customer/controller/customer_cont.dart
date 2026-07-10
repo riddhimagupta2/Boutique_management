@@ -29,12 +29,17 @@ class CustomerController extends GetxController {
   final RxBool isEditing = false.obs;
   String? _editId;
 
+  final RxBool initialLoading = true.obs;
+
   @override
   void onInit() {
     super.onInit();
     _repo.watchAll().listen((list) {
       customers.assignAll(list);
       _applySearch();
+      initialLoading.value = false;
+    }, onError: (_) {
+      initialLoading.value = false;
     });
     searchCtrl.addListener(_applySearch);
   }

@@ -1,30 +1,23 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:uuid/uuid.dart';
 
 import '../../../core/models/customer_model.dart';
 import '../../../core/models/order_item.dart';
 import '../../../core/models/order_model.dart';
-import '../../../core/models/paymet_model.dart';
+import '../../../core/models/payment_model.dart';
 import '../../../data/repo/customer_repo.dart';
 import '../../../data/repo/order_repo.dart';
-import '../../../core/widgets/status_chip.dart' hide kStatusLabels;
 
 class OrderController extends GetxController {
   final OrderRepository _repo = OrderRepository();
   final CustomerRepository _customerRepo = CustomerRepository();
 
-  //======================
-  // Lists
-  //======================
-
   final RxList<OrderModel> allOrders = <OrderModel>[].obs;
   final RxList<OrderModel> filtered = <OrderModel>[].obs;
   final RxList<CustomerModel> customers = <CustomerModel>[].obs;
-
-  //======================
-  // Form
-  //======================
 
   final formKey = GlobalKey<FormState>();
 
@@ -35,10 +28,6 @@ class OrderController extends GetxController {
 
   final payAmtCtrl = TextEditingController();
   final payNoteCtrl = TextEditingController();
-
-  //======================
-  // Reactive Values
-  //======================
 
   final Rx<CustomerModel?> selectedCustomer = Rx<CustomerModel?>(null);
 
@@ -62,18 +51,22 @@ class OrderController extends GetxController {
 
   String? _editId;
 
-  //======================
-  // Init
-  //======================
+  final RxBool initialLoading = true.obs;
 
   @override
   void onInit() {
     super.onInit();
 
-    _repo.watchAll().listen((orders) {
-      allOrders.assignAll(orders);
-      _applyFilter();
-    });
+    _repo.watchAll().listen(
+      (orders) {
+        allOrders.assignAll(orders);
+        _applyFilter();
+        initialLoading.value = false;
+      },
+      onError: (_) {
+        initialLoading.value = false;
+      },
+    );
 
     _customerRepo.watchAll().listen((list) {
       customers.assignAll(list);
@@ -81,10 +74,6 @@ class OrderController extends GetxController {
 
     searchCtrl.addListener(_applyFilter);
   }
-
-  //======================
-  // Filter
-  //======================
 
   void setFilter(String status) {
     filterStatus.value = status;
@@ -112,10 +101,6 @@ class OrderController extends GetxController {
 
     filtered.assignAll(list);
   }
-
-  //======================
-  // Order Items
-  //======================
 
   void addItem() {
     orderItems.add(
@@ -169,9 +154,6 @@ class OrderController extends GetxController {
 
     await _repo.update(updated);
   }
-  //======================
-  // Add Order
-  //======================
 
   void startAdd() {
     isEditing.value = false;
@@ -181,10 +163,6 @@ class OrderController extends GetxController {
 
     Get.toNamed('/order-form');
   }
-
-  //======================
-  // Edit Order
-  //======================
 
   void startEdit(OrderModel order) {
     isEditing.value = true;
@@ -209,10 +187,6 @@ class OrderController extends GetxController {
 
     Get.toNamed('/order-form');
   }
-
-  //======================
-  // Save Order
-  //======================
 
   Future<void> save() async {
     if (!formKey.currentState!.validate()) return;
@@ -308,10 +282,6 @@ class OrderController extends GetxController {
     }
   }
 
-  //======================
-  // Update Status
-  //======================
-
   Future<void> updateStatus(String orderId, String status) async {
     await _repo.updateStatus(orderId, status);
 
@@ -323,10 +293,6 @@ class OrderController extends GetxController {
       snackPosition: SnackPosition.BOTTOM,
     );
   }
-
-  //======================
-  // Delete Order
-  //======================
 
   Future<void> delete(String id) async {
     final confirm = await Get.dialog<bool>(
@@ -363,10 +329,6 @@ class OrderController extends GetxController {
     );
   }
 
-  //======================
-  // Clear Form
-  //======================
-
   void _clearForm() {
     selectedCustomer.value = null;
 
@@ -385,10 +347,6 @@ class OrderController extends GetxController {
     orderItems.clear();
   }
 
-  //====================================================
-  // PAYMENT
-  //====================================================
-
   Future<void> addPayment(OrderModel order) async {
     payAmtCtrl.clear();
     payNoteCtrl.clear();
@@ -396,9 +354,9 @@ class OrderController extends GetxController {
 
     await Get.dialog(
       AlertDialog(
-        title: const Text(
+        title: Text(
           'Add Payment',
-          style: TextStyle(fontWeight: FontWeight.bold),
+          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16.sp),
         ),
         content: SingleChildScrollView(
           child: Column(
@@ -406,31 +364,30 @@ class OrderController extends GetxController {
             children: [
               Text(
                 'Remaining Balance',
-                style: TextStyle(color: Colors.grey.shade600),
+                style: TextStyle(color: Colors.grey.shade600, fontSize: 12.sp),
               ),
 
-              const SizedBox(height: 5),
+              SizedBox(height: 5.h),
 
               Text(
                 "₹ ${order.balanceAmount.toStringAsFixed(0)}",
-                style: const TextStyle(
-                  fontSize: 22,
-                  fontWeight: FontWeight.bold,
-                ),
+                style: TextStyle(fontSize: 22.sp, fontWeight: FontWeight.bold),
               ),
 
-              const SizedBox(height: 20),
+              SizedBox(height: 20.h),
 
               TextField(
                 controller: payAmtCtrl,
                 keyboardType: TextInputType.number,
+                inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                style: TextStyle(fontSize: 14.sp),
                 decoration: const InputDecoration(
                   labelText: 'Amount',
                   prefixText: '₹ ',
                 ),
               ),
 
-              const SizedBox(height: 12),
+              SizedBox(height: 12.h),
 
               Obx(
                 () => DropdownButtonFormField<String>(
@@ -438,10 +395,19 @@ class OrderController extends GetxController {
                   decoration: const InputDecoration(
                     labelText: "Payment Method",
                   ),
-                  items: const [
-                    DropdownMenuItem(value: "cash", child: Text("Cash")),
-                    DropdownMenuItem(value: "upi", child: Text("UPI")),
-                    DropdownMenuItem(value: "card", child: Text("Card")),
+                  items: [
+                    DropdownMenuItem(
+                      value: "cash",
+                      child: Text("Cash", style: TextStyle(fontSize: 13.sp)),
+                    ),
+                    DropdownMenuItem(
+                      value: "upi",
+                      child: Text("UPI", style: TextStyle(fontSize: 13.sp)),
+                    ),
+                    DropdownMenuItem(
+                      value: "card",
+                      child: Text("Card", style: TextStyle(fontSize: 13.sp)),
+                    ),
                   ],
                   onChanged: (v) {
                     if (v != null) {
@@ -451,17 +417,21 @@ class OrderController extends GetxController {
                 ),
               ),
 
-              const SizedBox(height: 12),
+              SizedBox(height: 12.h),
 
               TextField(
                 controller: payNoteCtrl,
+                style: TextStyle(fontSize: 14.sp),
                 decoration: const InputDecoration(labelText: "Note"),
               ),
             ],
           ),
         ),
         actions: [
-          TextButton(onPressed: () => Get.back(), child: const Text("Cancel")),
+          TextButton(
+            onPressed: () => Get.back(),
+            child: Text("Cancel", style: TextStyle(fontSize: 13.sp)),
+          ),
 
           ElevatedButton(
             onPressed: () async {
@@ -498,7 +468,7 @@ class OrderController extends GetxController {
                 snackPosition: SnackPosition.BOTTOM,
               );
             },
-            child: const Text("Save"),
+            child: Text("Save", style: TextStyle(fontSize: 13.sp)),
           ),
         ],
       ),
@@ -508,10 +478,6 @@ class OrderController extends GetxController {
   Stream<List<PaymentModel>> paymentsForOrder(String orderId) {
     return _repo.watchPaymentsByOrder(orderId);
   }
-
-  //====================================================
-  // DATE PICKER
-  //====================================================
 
   Future<void> pickBookingDate(BuildContext context) async {
     final picked = await showDatePicker(
@@ -538,10 +504,6 @@ class OrderController extends GetxController {
       deliveryDate.value = picked;
     }
   }
-
-  //====================================================
-  // DISPOSE
-  //====================================================
 
   @override
   void onClose() {
