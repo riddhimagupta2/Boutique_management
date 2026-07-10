@@ -28,6 +28,7 @@ dependencies:
   cloud_firestore: ^6.4.1
   firebase_auth: ^6.5.1
   firebase_core: ^4.10.0
+  firebase_storage: ^13.4.2
 
   # QR & Sharing
   qr_flutter: ^4.1.0
@@ -37,6 +38,17 @@ dependencies:
   intl: ^0.20.2
   uuid: ^4.5.3
   collection: ^1.19.1
+  shared_preferences: ^2.2.3
+  connectivity_plus: ^6.0.3
+  internet_connection_checker: ^1.0.0+1
+  flutter_screenutil: ^5.9.3
+
+  # UI Components
+  cached_network_image: ^3.3.1
+  image_picker: ^1.1.2
+  fl_chart: ^0.68.0
+  flutter_svg: ^2.0.10+1
+  lottie: ^3.1.2
 
 
 dev_dependencies:

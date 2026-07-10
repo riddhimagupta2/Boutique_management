@@ -8,8 +8,8 @@ import '../../dashboard/view/dashboard_view.dart';
 import '../../deliveries/view/deliveries_view.dart';
 import '../../order/view/orders_view.dart';
 
-import '../../profile/binding/profile_view.dart';
-import '../../report/binding/reports_view.dart';
+import '../../profile/view/profile_view.dart';
+import '../../report/view/reports_view.dart';
 import '../controller/shell_controller.dart';
 import '../widgets/bottom_nav.dart';
 

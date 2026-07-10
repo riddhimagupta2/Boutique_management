@@ -1,5 +1,5 @@
 import 'package:firebase_auth/firebase_auth.dart';
-
+import '../../core/models/user_model.dart';
 import '../../core/services/auth_service.dart';
 import '../../core/services/firestore_service.dart';
 
@@ -18,8 +18,13 @@ class AuthRepository {
   }
 
   Future<UserCredential> register({
-    required String name,
+    required String boutiqueName,
+    required String ownerName,
     required String email,
+    required String phone,
+    required String city,
+    required String address,
+    String? gst,
     required String password,
   }) async {
     UserCredential credential = await _authService.register(
@@ -27,13 +32,20 @@ class AuthRepository {
       password: password,
     );
 
-    await _firestoreService.users.doc(credential.user!.uid).set({
-      "uid": credential.user!.uid,
-      "name": name,
-      "email": email,
-      "role": "admin",
-      "createdAt": DateTime.now(),
-    });
+    final user = UserModel(
+      uid: credential.user!.uid,
+      boutiqueName: boutiqueName,
+      ownerName: ownerName,
+      email: email,
+      phone: phone,
+      city: city,
+      address: address,
+      gst: gst,
+      role: 'admin',
+      createdAt: DateTime.now(),
+    );
+
+    await _firestoreService.users.doc(credential.user!.uid).set(user.toMap());
 
     return credential;
   }

@@ -6,7 +6,7 @@ import '../../../config/theme/app_size.dart';
 import '../../../config/theme/app_textstyle.dart';
 import '../../../core/utils/app_helpers.dart';
 
-import '../../../core/widgets/custom card.dart';
+import '../../../core/widgets/custom_card.dart';
 import '../../../core/widgets/dashboard_header.dart';
 import '../../../core/widgets/recent_card.dart';
 import '../../../core/widgets/revenue_banner.dart';
